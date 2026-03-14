@@ -6,10 +6,10 @@ import java.sql.SQLException;
 
 public class ConexionDatabase {
     
-    // ⚠️ CONFIGURACIÓN PARA TU BASE DE DATOS
+    // ⚠️ CAMBIA ESTOS VALORES según tu configuración
     private static final String HOST = "localhost";
-    private static final int PUERTO = 3307;  // Cambia según XAMPP (3306, 3307 o 3308)
-    private static final String BASE_DATOS = "proteccion_vehiculos_valores";  // ✅ CAMBIADO
+    private static final int PUERTO = 3307;  // Cambia a 3307 o 3308 si usas otro
+    private static final String BASE_DATOS = "tanksecurity_db";
     private static final String USUARIO = "root";
     private static final String CONTRASENA = "";  // Vacío en XAMPP por defecto
     
@@ -46,9 +46,8 @@ public class ConexionDatabase {
     public Connection getConexion() throws SQLException {
         if (conexion == null || conexion.isClosed()) {
             System.out.println("🔄 Conectando a MySQL en puerto " + PUERTO + "...");
-            System.out.println("📁 Base de datos: " + BASE_DATOS);
             conexion = DriverManager.getConnection(URL, USUARIO, CONTRASENA);
-            System.out.println("✅ Conectado exitosamente");
+            System.out.println("✅ Conectado a base de datos: " + BASE_DATOS);
         }
         return conexion;
     }
@@ -63,4 +62,4 @@ public class ConexionDatabase {
             }
         }
     }
-}
+}  
